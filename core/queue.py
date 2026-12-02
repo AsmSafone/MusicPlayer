@@ -28,6 +28,14 @@ class Queue(asyncio.Queue):
         self._queue.clear()
         self._init(0)
 
+    def remove(self, index: int):
+        """Remove and return the item at the 0-based position `index`."""
+        if index < 0 or index >= len(self._queue):
+            raise IndexError("queue index out of range")
+        item = self._queue[index]
+        del self._queue[index]
+        return item
+
     def shuffle(self) -> "Queue":
         copy = list(self._queue.copy())
         copy.sort(key=lambda _: random.randint(0, 999999999))
