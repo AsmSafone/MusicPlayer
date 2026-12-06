@@ -107,9 +107,6 @@ def handle_error(func: Callable) -> Callable:
         except UserAlreadyParticipant:
             pass
         except Exception:
-            # Joining the support chat is optional. A failure here (for example
-            # a newer Pyrogram fork returning a different join result type)
-            # must not stop the command from running.
             pass
         try:
             return await func(client, obj, *args)
