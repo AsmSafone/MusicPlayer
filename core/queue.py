@@ -29,7 +29,6 @@ class Queue(asyncio.Queue):
         self._init(0)
 
     def remove(self, index: int):
-        """Remove and return the item at the 0-based position `index`."""
         if index < 0 or index >= len(self._queue):
             raise IndexError("queue index out of range")
         item = self._queue[index]
