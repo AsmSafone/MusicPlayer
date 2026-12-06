@@ -302,6 +302,32 @@ async def queue_list(_, message: Message, lang):
 
 
 @client.on_message(
+    filters.command(["rm", "remove"], config.PREFIXES) & ~filters.private
+)
+@register
+@language
+@only_admins
+@handle_error
+async def remove_track(_, message: Message, lang):
+    chat_id = message.chat.id
+    queue = get_queue(chat_id)
+    args = extract_args(message.text)
+    if len(queue) == 0:
+        k = await message.reply_text(lang["queueEmpty"])
+    elif not args.isdigit() or not 1 <= int(args) <= len(queue):
+        k = await message.reply_text(
+            f"❌ | **Give a queue number between 1 and {len(queue)}**"
+        )
+    else:
+        song = queue.remove(int(args) - 1)
+        k = await message.reply_text(
+            f"🗑 | **Removed [{song.title}]({song.source}) from the queue**",
+            disable_web_page_preview=True,
+        )
+    await delete_messages([message, k])
+
+
+@client.on_message(
     filters.command(["mix", "shuffle"], config.PREFIXES) & ~filters.private
 )
 @register
