@@ -44,7 +44,9 @@ class Config:
             if (os.environ.get("STREAM_MODE", "audio").lower() == "audio")
             else "video"
         )
-        self.ADMINS_ONLY: bool = os.environ.get("ADMINS_ONLY", "false").strip().lower() in (
+        self.ADMINS_ONLY: bool = os.environ.get(
+            "ADMINS_ONLY", "false"
+        ).strip().lower() in (
             "true",
             "1",
             "yes",

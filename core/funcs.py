@@ -298,19 +298,19 @@ async def special_to_normal(ctitle):
 
 async def get_youtube_playlist(pl_url: str, message: Message) -> AsyncIterator[Song]:
     ydl_opts = {
-        'extract_flat': True,
-        'skip_download': True,
-        'quiet': True,
-        'ignoreerrors': True,
+        "extract_flat": True,
+        "skip_download": True,
+        "quiet": True,
+        "ignoreerrors": True,
     }
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
         info = ydl.extract_info(pl_url, download=False)
-        
-    if info and 'entries' in info:
-        for entry in info['entries']:
-            if entry and entry.get('url'):
-                song = Song(entry['url'], message)
-                song.title = entry.get('title', 'Unknown Title')
+
+    if info and "entries" in info:
+        for entry in info["entries"]:
+            if entry and entry.get("url"):
+                song = Song(entry["url"], message)
+                song.title = entry.get("title", "Unknown Title")
                 yield song
 
 
