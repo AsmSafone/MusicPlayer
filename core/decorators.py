@@ -106,6 +106,8 @@ def handle_error(func: Callable) -> Callable:
             await app.join_chat("AsmSafone")
         except UserAlreadyParticipant:
             pass
+        except Exception:
+            pass
         try:
             return await func(client, obj, *args)
         except Exception:
